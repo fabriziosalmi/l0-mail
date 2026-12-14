@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Daily `l0-mail sync` (profile full) so the index never falls behind
+  Gmail's history window (about a week), which would force a reset and a
+  new first sync of several hours. A missed run (laptop asleep) runs at
+  the next wake. Installed by `make install-agent`; __HOME__ is replaced.
+  The program is the binary inside the signed l0-mail.app, and
+  AssociatedBundleIdentifiers names that bundle, so Login Items shows the
+  app's name, developer and icon.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>io.github.fabriziosalmi.l0-mail.sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__HOME__/Applications/l0-mail.app/Contents/MacOS/l0-mail</string>
+    <string>sync</string>
+    <string>--profile</string>
+    <string>full</string>
+  </array>
+  <key>AssociatedBundleIdentifiers</key>
+  <string>io.github.fabriziosalmi.l0-mail</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>LowPriorityIO</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>__HOME__/.local/state/l0-mail/sync-agent.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/.local/state/l0-mail/sync-agent.log</string>
+</dict>
+</plist>

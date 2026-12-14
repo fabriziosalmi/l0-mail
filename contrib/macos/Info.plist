@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The bundle exists so that macOS can name and show the daily sync agent
+  (System Settings > General > Login Items) with a developer and an icon
+  instead of "unidentified developer". l0-mail stays a command-line tool:
+  no Dock icon, no window. __VERSION__ is replaced by `make app`.
+-->
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key>
+  <string>io.github.fabriziosalmi.l0-mail</string>
+  <key>CFBundleName</key>
+  <string>l0-mail</string>
+  <key>CFBundleDisplayName</key>
+  <string>l0-mail</string>
+  <key>CFBundleExecutable</key>
+  <string>l0-mail</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>__VERSION__</string>
+  <key>CFBundleVersion</key>
+  <string>__VERSION__</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>12.0</string>
+  <key>LSUIElement</key>
+  <true/>
+  <key>NSHumanReadableCopyright</key>
+  <string>Fabrizio Salmi</string>
+</dict>
+</plist>
